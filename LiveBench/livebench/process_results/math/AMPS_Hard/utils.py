@@ -103,7 +103,8 @@ def amps_hard_process_results(ground_truth: str, llm_answer: str, debug=False) -
     if parsed_answer is not None:
         res = None
         try:
-            res = is_equiv(ground_truth, parsed_answer)
+            # res = is_equiv(ground_truth, parsed_answer)
+            res = run_with_timeout(is_equiv, args=(ground_truth, parsed_answer), timeout=5)
         except TimeoutError:
             warnings.warn("Timeout when comparing ground truth and parsed answer")
         except Exception as e:
